@@ -4,10 +4,9 @@ An inference pipeline for prostate cancer whole-slide images (WSIs) assumed to b
 
 This repository is organized for inference. It contains no training runs, cohort-specific scheduler files, or test outputs. All run products are written to the output directory you pass to the runner.
 
+![Pipeline overview](docs/images/BCR_pipeline.png)
 
 ## Pipeline and outputs
-
-![Pipeline overview](docs/images/BCR_pipeline.png)
 
 ```text
 20× WSI directory
@@ -139,7 +138,29 @@ To exercise the KM plotting path with generated test outcomes, add `--synthetic-
 
 `configs/pipeline.example.json` documents the available options, including 20× assumption, patch sizes and strides, tissue and cancer thresholds, attention fractions, CPU workers, batch sizes, and model paths. The whole-patch and stromal survival bundles use the global top 25% ABMIL patches; the gland bundle uses the global top 10%. The pipeline uses two distinct patch resolutions: 224 × 224 for embeddings/cancer/attention and 1000 × 1000 for gland/stroma inference.
 
-The UNI2-h checkpoint is fetched from Hugging Face and cached outside the repository. The project archive used for the PC setup does not include `models/uni_best_model.pth`; obtain that gland/stroma checkpoint and place it at the configured path before running the full pipeline.
+The UNI2-h encoder checkpoint is fetched from Hugging Face and cached outside the repository. The gland/stroma segmentation checkpoint is distributed as a GitHub Release asset:
+
+| Checkpoint | Download | Save to |
+| --- | --- | --- |
+| WSI tumor microenvironment gland/stroma segmentation | [`uni_best_model.pth`](https://github.com/Emory-Empathathetic-AI-for-Health-Inst/Multimodal-Multi-scale-Framework-for-Ethical-AI-Model-Development/releases/download/PCa-wsi-tme-checkpoints-v1.0.0/uni_best_model.pth) | `models/uni_best_model.pth` |
+
+Download it from the project root. Windows PowerShell:
+
+```powershell
+Invoke-WebRequest `
+  -Uri "https://github.com/Emory-Empathathetic-AI-for-Health-Inst/Multimodal-Multi-scale-Framework-for-Ethical-AI-Model-Development/releases/download/PCa-wsi-tme-checkpoints-v1.0.0/uni_best_model.pth" `
+  -OutFile "models/uni_best_model.pth"
+```
+
+Linux, macOS, or HPC:
+
+```bash
+curl -L \
+  "https://github.com/Emory-Empathathetic-AI-for-Health-Inst/Multimodal-Multi-scale-Framework-for-Ethical-AI-Model-Development/releases/download/PCa-wsi-tme-checkpoints-v1.0.0/uni_best_model.pth" \
+  -o models/uni_best_model.pth
+```
+
+Keep the exact filename and destination; the example config expects `models/uni_best_model.pth`.
 
 The survival scorer expects an outcomes CSV with columns `patient_id,time_years,event`. If your file uses `time`, rename that header only when its values are already in years. Convert month values to years before generating KM plots.
 
