@@ -1,0 +1,47 @@
+{
+  "input": {
+    "wsi_dir": "C:/Users/ybogale/Documents/Fall 2026/Refactoring BCR model/Second Data/wsi",
+    "slide_map_csv": null,
+    "outcomes_csv": "C:/Users/ybogale/Documents/Fall 2026/Refactoring BCR model/Second Data/clinical/clinical_data_template.csv",
+    "assumed_magnification": 20.0
+  },
+  "run": {
+    "output_dir": "C:/Users/ybogale/Documents/Fall 2026/Refactoring BCR model/BCR_End_to_end_Run"
+  },
+  "patches": {
+    "tissue_patch_size": 224,
+    "tissue_stride": 224,
+    "processes": 4,
+    "threads_per_process": 4,
+    "roi_tile_size": 1000,
+    "roi_stride": 1000,
+    "tissue_threshold": 85,
+    "min_tissue_area": 0.5,
+    "cancer_probability_threshold": 0.5,
+    "attention_fraction": 0.25,
+    "compartment_fraction_threshold": 0.8
+  },
+  "normalization": {
+    "reference_patch": "../data/reference/reference-patch.png",
+    "batch_size": 8,
+    "workers": 4,
+    "compress_level": 0
+  },
+  "models": {
+    "cancer_classifier": "../models/cancer_classifier/best.joblib",
+    "abmil_checkpoint": "../models/abmil_best.pth",
+    "compartment_checkpoint": "../models/uni_best_model.pth",
+    "survival_whole": "../models/survival_whole.joblib",
+    "survival_gland": "../models/gland_top10pct_survival_model.joblib",
+    "survival_stroma": "../models/stroma_top25pct_survival_model.joblib"
+  },
+  "embedding": {
+    "hf_token_env": "HF_TOKEN",
+    "batch_size": 16,
+    "num_workers": 4
+  },
+  "survival": {
+    "synthetic_outcomes": false,
+    "synthetic_seed": 2026
+  }
+}

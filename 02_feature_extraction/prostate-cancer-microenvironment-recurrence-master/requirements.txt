@@ -1,0 +1,23 @@
+# Install a PyTorch wheel that matches the target machine's CUDA before this file.
+torch>=2.1
+torchvision
+timm==0.9.12
+torchstain
+h5py
+joblib
+scikit-learn==1.7.1
+pandas
+numpy
+opencv-python-headless
+openslide-python
+openslide-bin
+scikit-image
+scipy
+matplotlib
+tqdm
+huggingface_hub
+lifelines
+tifffile
+Pillow
+shapely
+xlrd
